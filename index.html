@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0,
+      maximum-scale=1.0, user-scalable=no">
+
+<title>Pour Grettha 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+        radial-gradient(circle at 50% 30%,
+        #fff8fb 0%,
+        #f8eef3 45%,
+        #eadce4 100%);
+    color:#3d3037;
+    font-family:'Montserrat',sans-serif;
+}
+
+
+/* =====================================================
+   ÉCRAN DES ÉTOILES
+===================================================== */
+
+#starIntro{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(100,75,100,.35),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #07070c,
+            #121019 60%,
+            #08070c
+        );
+
+    transition:
+        opacity 1.6s ease,
+        visibility 1.6s ease;
+}
+
+#starIntro.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+#starCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+.starWords{
+    position:relative;
+    z-index:2;
+
+    text-align:center;
+    color:white;
+
+    opacity:0;
+    transform:translateY(10px);
+
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s ease;
+
+    pointer-events:none;
+}
+
+.starWords.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.starWords small{
+    display:block;
+
+    font-size:10px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+
+    opacity:.6;
+    margin-bottom:12px;
+}
+
+.starWords span{
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    letter-spacing:2px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,.6),
+        0 0 30px rgba(255,255,255,.35);
+}
+
+
+/* =====================================================
+   PETITES LUMIÈRES
+===================================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.glow{
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.45);
+
+    filter:blur(45px);
+
+    animation:floating 8s ease-in-out infinite;
+}
+
+.glow:nth-child(1){
+    top:5%;
+    left:-50px;
+}
+
+.glow:nth-child(2){
+    bottom:10%;
+    right:-60px;
+    animation-delay:3s;
+}
+
+@keyframes floating{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-25px);
+    }
+}
+
+
+/* =====================================================
+   CONTENU
+===================================================== */
+
+.container{
+    min-height:100vh;
+    width:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px 16px;
+}
+
+.card{
+    width:100%;
+    max-width:430px;
+    min-height:600px;
+
+    padding:45px 25px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.60);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 20px 60px rgba(80,50,65,.12),
+        inset 0 1px 0 rgba(255,255,255,.8);
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+}
+
+
+/* =====================================================
+   PRÉNOM
+===================================================== */
+
+.small{
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+
+    opacity:.55;
+
+    margin-bottom:28px;
+}
+
+.name{
+    min-height:105px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(48px,15vw,78px);
+
+    font-weight:600;
+
+    letter-spacing:7px;
+
+    color:#725463;
+
+    text-shadow:
+        0 5px 20px rgba(90,50,70,.12);
+}
+
+.cursor{
+    display:inline-block;
+
+    width:2px;
+    height:55px;
+
+    background:#725463;
+
+    margin-left:7px;
+
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+.message{
+
+    margin-top:25px;
+
+    max-width:340px;
+
+    line-height:1.8;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:20px;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:1.5s ease;
+}
+
+.message.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   BOUTON
+===================================================== */
+
+.button{
+
+    margin-top:35px;
+
+    padding:14px 32px;
+
+    border:
+        1px solid rgba(114,84,99,.25);
+
+    border-radius:50px;
+
+    background:
+        rgba(255,255,255,.65);
+
+    color:#59424e;
+
+    font-family:'Montserrat',sans-serif;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.35s ease;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+.button.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.button:active{
+
+    transform:scale(.95);
+}
+
+
+/* =====================================================
+   FORMULAIRE
+===================================================== */
+
+.form-area{
+
+    display:none;
+
+    width:100%;
+
+    animation:appear 1s ease forwards;
+}
+
+.form-area.active{
+
+    display:block;
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.form-title{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+}
+
+.form-subtitle{
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    opacity:.65;
+
+    margin-bottom:28px;
+}
+
+textarea{
+
+    width:100%;
+
+    min-height:150px;
+
+    resize:none;
+
+    border:
+        1px solid rgba(114,84,99,.18);
+
+    border-radius:18px;
+
+    padding:17px;
+
+    background:
+        rgba(255,255,255,.72);
+
+    outline:none;
+
+    font-family:'Montserrat',sans-serif;
+
+    font-size:14px;
+
+    color:#3d3037;
+
+    transition:.3s;
+}
+
+textarea:focus{
+
+    border-color:
+        rgba(114,84,99,.5);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(114,84,99,.06);
+}
+
+.submit{
+
+    width:100%;
+
+    margin-top:16px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#725463;
+
+    color:white;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.submit:active{
+
+    transform:scale(.97);
+}
+
+
+/* =====================================================
+   MERCI
+===================================================== */
+
+.thanks{
+
+    display:none;
+
+    animation:appear 1s ease forwards;
+}
+
+.heart{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+    animation:
+        heartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+}
+
+.thanks h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:38px;
+
+    font-weight:500;
+
+    margin-bottom:15px;
+}
+
+.thanks p{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:20px;
+
+    line-height:1.7;
+
+    opacity:.75;
+}
+
+
+/* =====================================================
+   COEURS APRÈS ENVOI
+===================================================== */
+
+.heart-float{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    font-size:16px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    animation:
+        rise 7s linear forwards;
+}
+
+@keyframes rise{
+
+    0%{
+        transform:
+            translateY(0)
+            scale(.8);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:.55;
+    }
+
+    80%{
+        opacity:.25;
+    }
+
+    100%{
+
+        transform:
+            translateY(-110vh)
+            scale(1.3);
+
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+   PETITS ÉCRANS
+===================================================== */
+
+@media(max-height:650px){
+
+    .card{
+
+        min-height:540px;
+
+        padding:30px 20px;
+    }
+
+    .name{
+
+        min-height:80px;
+    }
+
+    .message{
+
+        margin-top:15px;
+
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     INTRODUCTION ÉTOILÉE
+===================================================== -->
+
+<div id="starIntro">
+
+    <canvas id="starCanvas"></canvas>
+
+    <div class="starWords" id="starWords">
+
+        <small>
+            Une petite attention
+        </small>
+
+        <span>
+            Pour quelqu’un de particulier 🤍
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- FOND -->
+
+<div class="background">
+
+    <div class="glow"></div>
+
+    <div class="glow"></div>
+
+</div>
+
+
+<!-- =====================================================
+     CONTENU PRINCIPAL
+===================================================== -->
+
+<div class="container">
+
+<main class="card">
+
+
+<!-- =====================================================
+     PRÉNOM
+===================================================== -->
+
+<section id="intro">
+
+    <div class="small">
+
+        Une petite attention
+
+    </div>
+
+
+    <div class="name">
+
+        <span id="nameText"></span>
+
+        <span class="cursor"></span>
+
+    </div>
+
+
+    <p class="message" id="message">
+
+        Il y a des prénoms qu'on écrit simplement...
+        et puis il y en a qu'on prend le temps d'écrire.
+
+    </p>
+
+
+    <button
+        class="button"
+        id="continueBtn">
+
+        Continuer
+
+    </button>
+
+</section>
+
+
+<!-- =====================================================
+     FORMULAIRE FORMSPREE
+===================================================== -->
+
+<section
+    class="form-area"
+    id="formArea">
+
+    <h1 class="form-title">
+
+        J'aimerais prendre de tes nouvelles
+
+    </h1>
+
+
+    <p class="form-subtitle">
+
+        Prends ton temps.<br>
+
+        Tu peux simplement me dire ce que tu veux.
+
+    </p>
+
+
+    <form
+        id="contactForm"
+        action="https://formspree.io/f/xljrgole"
+        method="POST">
+
+
+        <textarea
+            name="message"
+            placeholder="Écris-moi quelque chose..."
+            required>
+        </textarea>
+
+
+        <input
+            type="hidden"
+            name="destinataire"
+            value="GRETTHA">
+
+
+        <input
+            type="hidden"
+            name="_subject"
+            value="Une réponse de Grettha 🤍">
+
+
+        <button
+            class="submit"
+            type="submit">
+
+            Envoyer doucement 🤍
+
+        </button>
+
+
+    </form>
+
+</section>
+
+
+<!-- =====================================================
+     MESSAGE APRÈS ENVOI
+===================================================== -->
+
+<section
+    class="thanks"
+    id="thanks">
+
+    <div class="heart">
+
+        🤍
+
+    </div>
+
+
+    <h2>
+
+        Merci, Grettha.
+
+    </h2>
+
+
+    <p>
+
+        J'ai bien reçu ton message.<br>
+
+        Et je prendrai le temps de le lire.
+
+    </p>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   ANIMATION DES ÉTOILES
+===================================================== */
+
+const canvas =
+    document.getElementById("starCanvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+const starIntro =
+    document.getElementById("starIntro");
+
+const starWords =
+    document.getElementById("starWords");
+
+
+let W;
+let H;
+
+let stars = [];
+
+let heartPoints = [];
+
+let startTime =
+    performance.now();
+
+
+/* =====================================================
+   DIMENSIONS
+===================================================== */
+
+function resize(){
+
+    const dpr =
+        Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+
+    W =
+        window.innerWidth;
+
+    H =
+        window.innerHeight;
+
+
+    canvas.width =
+        W * dpr;
+
+    canvas.height =
+        H * dpr;
+
+
+    canvas.style.width =
+        W + "px";
+
+    canvas.style.height =
+        H + "px";
+
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+
+
+    createHeart();
+
+    createStars();
+
+}
+
+
+/* =====================================================
+   FORME DU COEUR
+===================================================== */
+
+function createHeart(){
+
+    heartPoints = [];
+
+
+    const scale =
+        Math.min(W,H) / 34;
+
+
+    const centerX =
+        W / 2;
+
+    const centerY =
+        H / 2 - 10;
+
+
+    for(
+        let i = 0;
+        i < 150;
+        i++
+    ){
+
+        const t =
+            (Math.PI * 2 * i) / 150;
+
+
+        /*
+          Équation mathématique
+          d'un coeur
+        */
+
+        const x =
+            16 *
+            Math.pow(
+                Math.sin(t),
+                3
+            );
+
+
+        const y =
+            13 * Math.cos(t)
+            - 5 * Math.cos(2*t)
+            - 2 * Math.cos(3*t)
+            - Math.cos(4*t);
+
+
+        heartPoints.push({
+
+            x:
+                centerX +
+                x * scale,
+
+            y:
+                centerY -
+                y * scale
+
+        });
+
+    }
+
+}
+
+
+/* =====================================================
+   CRÉATION DES ÉTOILES
+===================================================== */
+
+function createStars(){
+
+    stars = [];
+
+
+    const count =
+        Math.min(
+            190,
+            Math.max(
+                100,
+                Math.floor(
+                    W * H / 6000
+                )
+            )
+        );
+
+
+    for(
+        let i = 0;
+        i < count;
+        i++
+    ){
+
+        const target =
+            heartPoints[
+                i %
+                heartPoints.length
+            ];
+
+
+        stars.push({
+
+            x:
+                Math.random() * W,
+
+            y:
+                Math.random() * H,
+
+            targetX:
+                target.x +
+                (Math.random() - .5) * 4,
+
+            targetY:
+                target.y +
+                (Math.random() - .5) * 4,
+
+            size:
+                .6 +
+                Math.random() * 1.8,
+
+            delay:
+                Math.random() * 900,
+
+            twinkle:
+                Math.random() * Math.PI * 2
+
+        });
+
+    }
+
+}
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+function animateStars(now){
+
+    ctx.clearRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    const elapsed =
+        now - startTime;
+
+
+    /*
+       0 - 3 secondes
+       Les étoiles arrivent
+    */
+
+    if(elapsed < 3000){
+
+        for(
+            const star of stars
+        ){
+
+            const progress =
+                Math.min(
+                    1,
+                    Math.max(
+                        0,
+                        (elapsed - star.delay)
+                        / 2100
+                    )
+                );
+
+
+            /*
+               Mouvement très doux
+            */
+
+            const ease =
+                1 -
+                Math.pow(
+                    1-progress,
+                    3
+                );
+
+
+            const x =
+                star.x +
+                (
+                    star.targetX -
+                    star.x
+                ) * ease;
+
+
+            const y =
+                star.y +
+                (
+                    star.targetY -
+                    star.y
+                ) * ease;
+
+
+            drawStar(
+                star,
+                x,
+                y,
+                now
+            );
+
+        }
+
+    }
+
+
+    /*
+       3 - 6 secondes
+       Le coeur reste formé
+    */
+
+    else if(elapsed < 6000){
+
+        starWords.classList.add("show");
+
+
+        for(
+            const star of stars
+        ){
+
+            drawStar(
+                star,
+                star.targetX,
+                star.targetY,
+                now
+            );
+
+        }
+
+    }
+
+
+    /*
+       6 - 7.8 secondes
+       Les étoiles repartent
+    */
+
+    else if(elapsed < 7800){
+
+        starWords.classList.remove("show");
+
+
+        const progress =
+            (elapsed - 6000) / 1800;
+
+
+        const ease =
+            progress * progress;
+
+
+        for(
+            const star of stars
+        ){
+
+            const x =
+                star.targetX +
+                (
+                    star.x -
+                    star.targetX
+                ) * ease;
+
+
+            const y =
+                star.targetY +
+                (
+                    star.y -
+                    star.targetY
+                ) * ease;
+
+
+            drawStar(
+                star,
+                x,
+                y,
+                now
+            );
+
+        }
+
+    }
+
+
+    /*
+       Fin
+    */
+
+    else{
+
+        starIntro.classList.add("hide");
+
+        startTyping();
+
+        return;
+
+    }
+
+
+    requestAnimationFrame(
+        animateStars
+    );
+
+}
+
+
+/* =====================================================
+   DESSIN D'UNE ÉTOILE
+===================================================== */
+
+function drawStar(
+    star,
+    x,
+    y,
+    now
+){
+
+    const glow =
+        .65 +
+        .35 *
+        Math.sin(
+            now * .004 +
+            star.twinkle
+        );
+
+
+    ctx.beginPath();
+
+
+    ctx.arc(
+        x,
+        y,
+        star.size,
+        0,
+        Math.PI * 2
+    );
+
+
+    ctx.fillStyle =
+        `rgba(
+            255,
+            255,
+            255,
+            ${glow}
+        )`;
+
+
+    ctx.shadowBlur =
+        8;
+
+
+    ctx.shadowColor =
+        "rgba(255,255,255,.9)";
+
+
+    ctx.fill();
+
+
+    ctx.shadowBlur = 0;
+
+}
+
+
+/* Lancement */
+
+resize();
+
+requestAnimationFrame(
+    animateStars
+);
+
+
+/* =====================================================
+   ÉCRITURE DE GRETTHA
+===================================================== */
+
+let typingStarted =
+    false;
+
+
+function startTyping(){
+
+    if(typingStarted)
+        return;
+
+
+    typingStarted =
+        true;
+
+
+    const name =
+        "GRETTHA";
+
+
+    const nameText =
+        document.getElementById(
+            "nameText"
+        );
+
+
+    const cursor =
+        document.querySelector(
+            ".cursor"
+        );
+
+
+    let index = 0;
+
+
+    function type(){
+
+        if(index < name.length){
+
+            nameText.textContent +=
+                name[index];
+
+
+            index++;
+
+
+            /*
+               480 ms entre chaque lettre
+            */
+
+            setTimeout(
+                type,
+                480
+            );
+
+        }
+
+        else{
+
+            setTimeout(
+                () => {
+
+                    cursor.style.display =
+                        "none";
+
+                },
+                1000
+            );
+
+
+            setTimeout(
+                () => {
+
+                    document
+                        .getElementById(
+                            "message"
+                        )
+                        .classList
+                        .add("show");
+
+                },
+                700
+            );
+
+
+            setTimeout(
+                () => {
+
+                    document
+                        .getElementById(
+                            "continueBtn"
+                        )
+                        .classList
+                        .add("show");
+
+                },
+                1800
+            );
+
+        }
+
+    }
+
+
+    setTimeout(
+        type,
+        600
+    );
+
+}
+
+
+/* =====================================================
+   BOUTON CONTINUER
+===================================================== */
+
+document
+    .getElementById("continueBtn")
+    .addEventListener(
+        "click",
+        () => {
+
+            document
+                .getElementById("intro")
+                .style.display =
+                "none";
+
+
+            document
+                .getElementById("formArea")
+                .classList
+                .add("active");
+
+        }
+    );
+
+
+/* =====================================================
+   FORMSPREE
+===================================================== */
+
+const form =
+    document.getElementById(
+        "contactForm"
+    );
+
+
+form.addEventListener(
+    "submit",
+    async function(event){
+
+        event.preventDefault();
+
+
+        const button =
+            form.querySelector(
+                ".submit"
+            );
+
+
+        button.textContent =
+            "Envoi...";
+
+
+        try{
+
+            const response =
+                await fetch(
+                    form.action,
+                    {
+                        method:"POST",
+
+                        body:
+                            new FormData(
+                                form
+                            ),
+
+                        headers:{
+                            "Accept":
+                                "application/json"
+                        }
+                    }
+                );
+
+
+            if(response.ok){
+
+                document
+                    .getElementById(
+                        "formArea"
+                    )
+                    .style.display =
+                    "none";
+
+
+                document
+                    .getElementById(
+                        "thanks"
+                    )
+                    .style.display =
+                    "block";
+
+
+                createHearts();
+
+            }
+
+            else{
+
+                button.textContent =
+                    "Réessayer 🤍";
+
+            }
+
+        }
+
+        catch(error){
+
+            button.textContent =
+                "Réessayer 🤍";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   COEURS APRÈS ENVOI
+===================================================== */
+
+function createHearts(){
+
+    const symbols = [
+        "♡",
+        "♥",
+        "🤍"
+    ];
+
+
+    for(
+        let i = 0;
+        i < 14;
+        i++
+    ){
+
+        setTimeout(
+            () => {
+
+                const heart =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                heart.className =
+                    "heart-float";
+
+
+                heart.textContent =
+                    symbols[
+                        Math.floor(
+                            Math.random()
+                            * symbols.length
+                        )
+                    ];
+
+
+                heart.style.left =
+                    Math.random()
+                    * 100 +
+                    "%";
+
+
+                heart.style.animationDuration =
+                    (
+                        5 +
+                        Math.random() * 4
+                    ) +
+                    "s";
+
+
+                document.body.appendChild(
+                    heart
+                );
+
+
+                setTimeout(
+                    () => {
+                        heart.remove();
+                    },
+                    9000
+                );
+
+            },
+            i * 250
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
